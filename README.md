@@ -1,5 +1,34 @@
-# fAbsurvey_code
+# Numerical methods and experiments for f(A)b
 
-Currently a repository for collecting code related to the f(A)b survey paper.
+MATLAB implementations and numerical experiments accompanying the 
+survey "Computing the action of matrix functions". The methods include 
+prescribed polynomial and rational approximations, Lanczos and rational 
+Krylov approximations, convergence bounds, and error estimators.
 
-Note we're using an MIT License.
+## Requirements
+
+Base MATLAB, tested with R2026a. No additional toolboxes or input data are
+required.
+
+## Usage
+
+To run all experiments from the project directory:
+
+```matlab
+cd experiments
+run_experiments
+```
+
+Each experiment can also be run individually. Its **Problem setup** 
+section defines the scalar function, matrix, and starting
+vector; **Numerical settings** contains the method parameters.
+
+## Contents
+
+- [algorithms/](algorithms/README.md): numerical methods, calling syntax,
+  and mathematical assumptions.
+- [experiments/](experiments/README.md): experiment drivers, problem
+  definitions, and output conventions.
+
+Figures and tab-separated numerical tables are written to
+`experiments/output/`.
