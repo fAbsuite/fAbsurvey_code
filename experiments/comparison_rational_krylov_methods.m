@@ -66,37 +66,68 @@ rationalPoles = {laplacePoles, cauchyPoles};
 % -a and -z; later poles maximize the reciprocal residual factor on [-z,-a].
 chooseAdaptivePole = @(ritz, used) pole_selection('adaptive', interval, ritz, used);
 
+% RKFIT (Berljafa--Guettel): optimize poles on a surrogate problem that
+% only uses the spectral interval, as in Section 6.2 of the paper.
+% 'rkfit-fixed' fits all poles once (ordered greedily for the history);
+% 'rkfit' fits a separate pole set for every dimension. See pole_selection.
+rkfitOptions = struct('surrogateSize', 400, 'nodeSpacing', 'log', ...
+    'maxIterations', 8, 'tolerance', 1e-14);
+rkfitFixedPoles = cell(1, numel(scalarFunctions));
+rkfitPoleSets = cell(1, numel(scalarFunctions));
+for functionIndex = 1:numel(scalarFunctions)
+    rkfitFixedPoles{functionIndex} = pole_selection('rkfit-fixed', interval, ...
+        scalarFunctions{functionIndex}, numberOfExtensions, rkfitOptions);
+    rkfitPoleSets{functionIndex} = pole_selection('rkfit', interval, ...
+        scalarFunctions{functionIndex}, numberOfExtensions, rkfitOptions);
+end
+
 %% Build each approximation and plot its error against subspace dimension.
 fig = figure('Color', 'w', 'Units', 'inches', 'Position', [1, 1, 6.6, 3.5]);
 layout = tiledlayout(fig, 1, 2, 'TileSpacing', 'compact', 'Padding', 'loose');
 
 labels = {'Polynomial', 'Shift-and-invert', 'Extended', 'Rational, EDS poles', ...
-    'Adaptive residual poles'};
+    'Adaptive residual poles', 'RKFIT, one fit', 'RKFIT, fit per m'};
 
 for functionIndex = 1:length(scalarFunctions)
+    f = scalarFunctions{functionIndex};
     poleSequences = {
         polynomialPoles
         repeatedPoles(functionIndex) * ones(1, numberOfExtensions)
         extendedPoles(1:numberOfExtensions)
         rationalPoles{functionIndex}
     };
-    errors = nan(numberOfDimensions, numel(poleSequences) + 1);
+    errors = nan(numberOfDimensions, numel(poleSequences) + 3);
 
     for method = 1:numel(poleSequences)
-        [~, history] = rational_krylov_action(scalarFunctions{functionIndex}, ...
-            A, b, poleSequences{method});
+        [~, history] = rational_krylov_action(f, A, b, poleSequences{method});
         errors(1:size(history, 2), method) = ...
             vecnorm(referenceActions(:, functionIndex) - history).';
     end
 
-    [~, history] = rational_krylov_action(scalarFunctions{functionIndex}, ...
-        A, b, chooseAdaptivePole, numberOfDimensions);
+    [~, history] = rational_krylov_action(f, A, b, chooseAdaptivePole, ...
+        numberOfDimensions);
     errors(1:size(history, 2), 5) = ...
         vecnorm(referenceActions(:, functionIndex) - history).';
 
+    % RKFIT, one fit: a single pole sequence, so one run gives the history.
+    % Prefixes ending inside a conjugate pair span a complex space; the
+    % error then includes the imaginary part of the approximation.
+    [~, history] = rational_krylov_action(f, A, b, rkfitFixedPoles{functionIndex});
+    errors(1:size(history, 2), 6) = ...
+        vecnorm(referenceActions(:, functionIndex) - history).';
+
+    % RKFIT per dimension: dimension d uses the fitted set with d-1 poles,
+    % evaluated at its final dimension only. Dimension one is span{b}.
+    errors(1, 7) = errors(1, 1);
+    for targetDimension = 2:numberOfDimensions
+        y = rational_krylov_action(f, A, b, ...
+            rkfitPoleSets{functionIndex}{targetDimension - 1});
+        errors(targetDimension, 7) = norm(referenceActions(:, functionIndex) - y);
+    end
+
     data.(functionNames{functionIndex}) = array2table([dimension, errors], ...
-        'VariableNames', {'iter', 'polynomial', ...
-        'shift_invert', 'extended', 'rational_eds', 'adaptive'});
+        'VariableNames', {'iter', 'polynomial', 'shift_invert', 'extended', ...
+        'rational_eds', 'adaptive', 'rkfit_fixed', 'rkfit_per_m'});
 
     paper_plot(layout, dimension, errors, labels, headings{functionIndex}, ...
         'Subspace dimension m', [1e-15, 1]);
