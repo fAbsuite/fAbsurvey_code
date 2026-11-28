@@ -1,4 +1,4 @@
-function [poles, misfits, bestMisfit] = rkfit_poles(F, A, b, initialPoles, options)
+    function [poles, misfits, bestMisfit] = rkfit_poles(F, A, b, initialPoles, options)
 %RKFIT_POLES Optimize rational Krylov poles with RKFIT (diagonal type, k=0).
 %   poles = rkfit_poles(F,A,b,initialPoles) runs the RKFIT iteration of
 %   Berljafa--Guettel (Algorithm 2.1) for the problem
@@ -32,6 +32,10 @@ function [poles, misfits, bestMisfit] = rkfit_poles(F, A, b, initialPoles, optio
 %   iteration (iteration 0 = initial poles) and the smallest one.
 %
 %   Requires rational_arnoldi.m from this folder; no RKToolbox needed.
+%
+%   References:
+%   M. Berljafa and S. Guettel, The RKFIT algorithm for nonlinear rational
+%      approximation, SIAM J. Sci. Comput., 39 (2017), pp. A2049-A2071.
 
 if nargin < 5
     options = struct();

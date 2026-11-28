@@ -11,6 +11,18 @@ function [contourBounds, lowerBound, upperBound] = invsqrt_estimators( ...
 %   variant. lower and upper are the direct Gauss/Radau error-function bounds.
 %   k extra Lanczos steps give k Gauss nodes and a k+1 node Radau extension.
 %   These are floating-point evaluations of bounds, not certified enclosures.
+%
+%   References:
+%   T. Chen, A. Greenbaum, C. Musco, and C. Musco, Error bounds for
+%      Lanczos-based matrix function approximation, SIAM J. Matrix Anal.
+%      Appl., 43 (2022), pp. 787-811.
+%   A. Frommer, K. Kahl, Th. Lippert, and H. Rittich, 2-norm error bounds
+%      and estimates for Lanczos approximations to linear systems and
+%      rational matrix functions, SIAM J. Matrix Anal. Appl., 34 (2013),
+%      pp. 1046-1065.
+%   A. Frommer and M. Schweitzer, Error bounds and estimates for Krylov
+%      subspace approximations of Stieltjes matrix functions, BIT,
+%      56 (2016), pp. 865-892.
 
 count = size(T, 1);
 contourBounds = zeros(count, 2);

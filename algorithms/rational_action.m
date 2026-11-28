@@ -10,6 +10,21 @@ function y = rational_action(method, A, b, varargin)
 %   sum_j weights(j)*(A+shifts(j)*I)^(-1)*b for any invertible shifted
 %   systems. The actual poles are -shifts. All constructions and the shared
 %   shifted-solve evaluation are implemented in this file.
+%
+%   References:
+%   L. Aceto and P. Novati, Rational approximations to fractional powers
+%      of self-adjoint positive operators, Numer. Math., 143 (2019),
+%      pp. 1-16.
+%   A. Bonito, W. Lei, and J. E. Pasciak, On sinc quadrature approximations
+%      of fractional powers of regularly accretive operators, J. Numer.
+%      Math., 27 (2019), pp. 57-68.
+%   T.-W. Chiu, T.-H. Hsieh, C.-H. Huang, and T.-R. Huang, Note on the
+%      Zolotarev optimal rational approximation for the overlap Dirac
+%      operator, Phys. Rev. D, 66 (2002), 114502. See also
+%      arXiv:hep-lat/0206007.
+%   K. Bergermann, M. Fasi, S. Gaudreault, X. Liu, K. Lund, S. Pozza, and
+%      M. Schweitzer, Computing the action of matrix functions, preprint,
+%      Section 4.2.3.
 
 switch method
     case 'gauss-jacobi'

@@ -3,6 +3,11 @@ function differences = iterate_difference(history, delay)
 %   differences = iterate_difference(history,d) uses approximation vectors
 %   stored as columns, starting at dimension one. The last d entries are
 %   NaN because the required later iterates are unavailable.
+%
+%   References:
+%   K. Bergermann, M. Fasi, S. Gaudreault, X. Liu, K. Lund, S. Pozza, and
+%      M. Schweitzer, Computing the action of matrix functions, preprint,
+%      Section 5.2.1.
 
 count = size(history, 2);
 differences = nan(count, 1);

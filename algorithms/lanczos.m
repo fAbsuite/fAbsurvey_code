@@ -9,6 +9,11 @@ function [V, T, beta] = lanczos(A, b, numberOfSteps)
 %   V includes the extra vector when beta(r)>0. On invariant-subspace
 %   breakdown beta(r)=0 and V has only r columns, so the last term is absent.
 %   Two passes of full reorthogonalization control loss of orthogonality.
+%
+%   References:
+%   C. Lanczos, An iteration method for the solution of the eigenvalue
+%      problem of linear differential and integral operators, J. Res.
+%      Natl. Bur. Stand., 45 (1950), pp. 255-282.
 
 assert(norm(b) > 0, 'b must be nonzero.');
 numberOfSteps = min(numberOfSteps, size(A, 1));

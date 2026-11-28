@@ -13,6 +13,11 @@ function [V, H, K, selectedPoles] = rational_arnoldi(A, b, poles, maxDimension)
 %   growing the basis. The function handle choosePole(ritzValues,usedPoles)
 %   receives the current projected eigenvalues and previously used poles.
 %   The fourth output records attempted poles, including terminal breakdown.
+%
+%   References:
+%   S. Guettel, Rational Krylov approximation of matrix functions:
+%      Numerical methods and optimal pole selection, GAMM-Mitt., 36
+%      (2013), pp. 8-31.
 
 assert(norm(b) > 0, 'b must be nonzero.');
 adaptive = isa(poles, 'function_handle');

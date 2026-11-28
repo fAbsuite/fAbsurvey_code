@@ -12,6 +12,13 @@ function [y, history, selectedPoles] = rational_krylov_action(f, A, b, poles, ma
 %   rational_krylov_action(f,A,b,choosePole,m) instead uses online selection
 %   through choosePole(ritzValues,usedPoles); see rational_arnoldi.
 %   The optional third output records the poles actually attempted.
+%
+%   References:
+%   S. Guettel, Rational Krylov approximation of matrix functions:
+%      Numerical methods and optimal pole selection, GAMM-Mitt., 36
+%      (2013), pp. 8-31.
+%   K. Lund and M. Schweitzer, On the stability of basis construction in
+%      extended Krylov subspace methods, arXiv:2610.21603 (2026).
 
 if nargin < 5
     [V, ~, ~, selectedPoles] = rational_arnoldi(A, b, poles);
