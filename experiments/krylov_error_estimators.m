@@ -1,25 +1,10 @@
-function data = krylov_error_estimators()
+function data = krylov_error_estimators(timeSteps, exponentialFunctions, ...
+    inverseSqrtFunction, timeNames, A, b)
 %KRYLOV_ERROR_ESTIMATORS Compare Lanczos error estimators.
 
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
-%% Problem setup: edit this section.
-% The estimator formulas below are specific to these function families.
-timeSteps = [0.1, 2];
-exponentialFunctions = {
-    @(x) exp(-timeSteps(1) * x)
-    @(x) exp(-timeSteps(2) * x)
-};
-inverseSqrtFunction = @(x) 1 ./ sqrt(x);
-
-matrixSize = 1000;
-spectrum = linspace(0.01, 100, matrixSize).';
-A = spdiags(spectrum, 0, matrixSize, matrixSize);
-b = ones(size(A, 1), 1);
-b = b / norm(b);
-
 %% Numerical settings.
-timeNames = {'t01', 't2'};
 maxExponentialDimensions = [30, 100];
 maxInverseSqrtDimension = 250;
 differenceDelay = 2;

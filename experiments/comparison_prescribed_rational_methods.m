@@ -1,29 +1,10 @@
-function data = comparison_prescribed_rational_methods()
+function data = comparison_prescribed_rational_methods(f, matrices, startingVectors)
 %COMPARISON_PRESCRIBED_RATIONAL_METHODS Compare prescribed rational methods.
 
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
-%% Problem setup: edit this section.
-% The quadrature and Zolotarev methods implement x^(-1/2).
-f = @(x) 1 ./ sqrt(x);
-matrixSize = 1000;
-
-% First problem: spectrum in [0.1,10].
-firstSpectrum = linspace(0.1, 10, matrixSize).';
-A1 = spdiags(firstSpectrum, 0, matrixSize, matrixSize);
-b1 = ones(size(A1, 1), 1);
-b1 = b1 / norm(b1);
-
-% Second problem: a wider spectral interval.
-secondSpectrum = linspace(0.01, 100, matrixSize).';
-A2 = spdiags(secondSpectrum, 0, matrixSize, matrixSize);
-b2 = ones(size(A2, 1), 1);
-b2 = b2 / norm(b2);
-
 %% Numerical settings.
 maxSolves = [61, 121];
-matrices = {A1, A2};
-startingVectors = {b1, b2};
 
 fig = figure('Color', 'w', 'Units', 'inches', 'Position', [1, 1, 6.6, 3.2]);
 layout = tiledlayout(fig, 1, numel(matrices), ...

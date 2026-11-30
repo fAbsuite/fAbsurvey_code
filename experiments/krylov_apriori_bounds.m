@@ -1,29 +1,11 @@
-function data = krylov_apriori_bounds()
+function data = krylov_apriori_bounds(time, fExp, fInv, matrices, startingVectors)
 %KRYLOV_APRIORI_BOUNDS Compare Krylov errors with a priori bounds.
 
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
-%% Problem setup: edit this section.
-% The displayed bounds are specific to these two functions.
-time = 0.3;
-fExp = @(x) exp(-time * x);
-fInv = @(x) 1 ./ sqrt(x);
-matrixSize = 1000;
-
-% Both functions are evaluated on each (A,b) pair.
-A1 = spdiags(linspace(0.1, 10, matrixSize).', 0, matrixSize, matrixSize);
-b1 = ones(size(A1, 1), 1);
-b1 = b1 / norm(b1);
-
-A2 = spdiags(linspace(0.01, 100, matrixSize).', 0, matrixSize, matrixSize);
-b2 = ones(size(A2, 1), 1);
-b2 = b2 / norm(b2);
-
 %% Numerical settings.
 maxExponentialDimensions = [18, 43];
 maxInverseSqrtDimensions = [165, 250];
-matrices = {A1, A2};
-startingVectors = {b1, b2};
 numberOfProblems = numel(matrices);
 panels = cell(2, numberOfProblems);
 headings = cell(2, numberOfProblems);

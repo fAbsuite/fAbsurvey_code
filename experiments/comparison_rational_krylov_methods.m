@@ -1,24 +1,11 @@
-function data = comparison_rational_krylov_methods()
+function data = comparison_rational_krylov_methods(time, scalarFunctions, ...
+    functionNames, headings, A, b)
 %COMPARISON_RATIONAL_KRYLOV_METHODS Compare rational Krylov methods.
 
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
-%% Problem setup: edit this section.
-time = 2;
-f1 = @(x) exp(-time * x);
-f2 = @(x) 1 ./ sqrt(x);
-headings = {sprintf('exp(-%gA)b', time), 'Inverse square root'};
-functionNames = {'exponential', 'invsqrt'};
-
-matrixSize = 1000;
-spectrum = linspace(0.01, 100, matrixSize).';
-A = spdiags(spectrum, 0, matrixSize, matrixSize);
-b = ones(size(A, 1), 1);
-b = b / norm(b);
-
 %% Numerical settings.
 maxDimension = 60;
-scalarFunctions = {f1, f2};
 
 %% Reference actions and spectral endpoints.
 % Reference actions from a dense double-precision eigendecomposition.
