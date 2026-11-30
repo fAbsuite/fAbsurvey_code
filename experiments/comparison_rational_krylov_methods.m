@@ -1,3 +1,6 @@
+function data = comparison_rational_krylov_methods()
+%COMPARISON_RATIONAL_KRYLOV_METHODS Compare rational Krylov methods.
+
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
 %% Problem setup: edit this section.
@@ -138,3 +141,4 @@ for functionIndex = 1:length(scalarFunctions)
 end
 
 save_figure(fig, mfilename, data);
+end

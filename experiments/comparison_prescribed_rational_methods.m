@@ -1,3 +1,6 @@
+function data = comparison_prescribed_rational_methods()
+%COMPARISON_PRESCRIBED_RATIONAL_METHODS Compare prescribed rational methods.
+
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
 %% Problem setup: edit this section.
@@ -67,3 +70,4 @@ for problem = 1:numel(matrices)
         {'Gauss-Jacobi', 'Sinc', 'Zolotarev'}, heading, 'Shifted solves', [1e-17, 3]);
 end
 save_figure(fig, mfilename, data);
+end

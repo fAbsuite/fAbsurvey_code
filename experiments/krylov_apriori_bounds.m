@@ -1,3 +1,6 @@
+function data = krylov_apriori_bounds()
+%KRYLOV_APRIORI_BOUNDS Compare Krylov errors with a priori bounds.
+
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
 %% Problem setup: edit this section.
@@ -74,3 +77,4 @@ for row = 1:2
     end
 end
 save_figure(fig, mfilename, data);
+end

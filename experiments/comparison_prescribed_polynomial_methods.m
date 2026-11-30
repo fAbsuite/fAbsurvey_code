@@ -1,3 +1,6 @@
+function data = comparison_prescribed_polynomial_methods()
+%COMPARISON_PRESCRIBED_POLYNOMIAL_METHODS Compare prescribed polynomial methods.
+
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
 %% Problem setup: edit this section.
@@ -73,3 +76,4 @@ for problem = 1:numel(matrices)
         headings{problem}, 'Matrix-vector products', [1e-17, 2]);
 end
 save_figure(fig, mfilename, data);
+end
