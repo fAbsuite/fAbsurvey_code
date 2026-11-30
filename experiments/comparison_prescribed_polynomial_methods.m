@@ -1,33 +1,11 @@
+function data = comparison_prescribed_polynomial_methods(time, f, matrices, ...
+    startingVectors, clusterIntervals, headings)
+%COMPARISON_PRESCRIBED_POLYNOMIAL_METHODS Compare prescribed polynomial methods.
+
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
-
-%% Problem setup: edit this section.
-% The three action routines implement exp(-time*x).
-time = 0.3;
-f = @(x) exp(-time * x);
-matrixSize = 1000;
-
-% First problem: equispaced eigenvalues.
-equispaced = linspace(0.01, 100, matrixSize).';
-A1 = spdiags(equispaced, 0, matrixSize, matrixSize);
-b1 = ones(size(A1, 1), 1);
-b1 = b1 / norm(b1);
-
-% Second problem: two spectral clusters, with the same endpoints.
-clustered = [linspace(0.01, 0.1, matrixSize/2), ...
-             linspace(90, 100, matrixSize/2)].';
-A2 = spdiags(clustered, 0, matrixSize, matrixSize);
-b2 = ones(size(A2, 1), 1);
-b2 = b2 / norm(b2);
-
-% Optional cluster information for an additional Leja curve in each panel.
-% Use [] when no two-interval interpolation grid is wanted.
-clusterIntervals = {[], [0.01, 0.1; 90, 100]};
-headings = {'Equispaced spectrum', 'Two spectral clusters'};
 
 %% Numerical settings.
 maxProducts = 84;
-matrices = {A1, A2};
-startingVectors = {b1, b2};
 
 fig = figure('Color', 'w', 'Units', 'inches', 'Position', [1, 1, 6.6, 3.2]);
 layout = tiledlayout(fig, 1, numel(matrices), ...
@@ -73,3 +51,4 @@ for problem = 1:numel(matrices)
         headings{problem}, 'Matrix-vector products', [1e-17, 2]);
 end
 save_figure(fig, mfilename, data);
+end
