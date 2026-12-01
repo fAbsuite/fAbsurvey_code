@@ -18,6 +18,7 @@ maxDimension = 60;
 scalarFunctions = {f1, f2};
 
 %% Reference actions and spectral endpoints.
+% Reference actions from a dense double-precision eigendecomposition.
 [referenceVectors, referenceValues] = reference_spectrum(A);
 referenceCoefficients = referenceVectors' * b;
 spectralMinimum = min(referenceValues);
@@ -36,8 +37,10 @@ numberOfDimensions = min(maxDimension, size(A, 1));
 numberOfExtensions = numberOfDimensions - 1;
 dimension = (1:numberOfDimensions).';
 
+% Polynomial Krylov uses only matrix-vector products.
 polynomialPoles = Inf(1, numberOfExtensions);
 
+% Shift-and-invert Krylov repeats a single finite pole.
 % Exponential: use the asymptotic restricted-denominator rule gamma=sqrt(2)/j
 % for exp(-x) on [0,Inf), with j=m_max-1. Scaling x=time*lambda gives
 % xi=-j/(sqrt(2)*time), fixed by the maximum subspace dimension.
@@ -82,6 +85,7 @@ for functionIndex = 1:numel(scalarFunctions)
 end
 
 %% Build each approximation and plot its error against subspace dimension.
+% Project onto each Krylov space: V*f(V'*A*V)*V'*b.
 fig = figure('Color', 'w', 'Units', 'inches', 'Position', [1, 1, 6.6, 3.5]);
 layout = tiledlayout(fig, 1, 2, 'TileSpacing', 'compact', 'Padding', 'loose');
 

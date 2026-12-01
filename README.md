@@ -10,6 +10,10 @@ Krylov approximations, convergence bounds, and error estimators.
 Base MATLAB, tested with R2026a. No additional toolboxes or input data are
 required.
 
+The [Rational Krylov Toolbox (RKToolbox)](https://guettel.com/rktoolbox/)
+provides more general implementations of rational Krylov methods and RKFIT.
+The experiments here use our self-contained implementations in `algorithms/`.
+
 ## Usage
 
 To run all experiments from the project directory:

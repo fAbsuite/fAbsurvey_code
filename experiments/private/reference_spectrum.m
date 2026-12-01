@@ -2,6 +2,8 @@ function [eigenvectors, eigenvalues] = reference_spectrum(A)
 %REFERENCE_SPECTRUM Dense reference decomposition for the test problems.
 %
 % Compute eigenvectors and eigenvalues for reference matrix-function actions.
+% The algorithms form y_ref = Q*(f(lambda).*(Q'*b)) in double precision from
+% this dense eigendecomposition, also computed in double precision.
 % The endpoints supply spectral bounds for approximations and error bounds.
 %
 % These examples assume that A is Hermitian positive definite.
