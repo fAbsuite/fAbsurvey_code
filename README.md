@@ -1,4 +1,7 @@
 # Numerical methods and experiments for f(A)b
+[![Version](https://img.shields.io/github/v/tag/fAbsuite/fAbsurvey_code?label=version)](https://github.com/north-numerical-computing/cpfloat/tags)
+[![MATLAB](https://github.com/fAbsuite/fAbsurvey_code/actions/workflows/run-experiments.yml/badge.svg?branch=main)](https://github.com/fAbsuite/fAbsurvey_code/actions/workflows/run-experiments.yml)
+[![GitHub](https://img.shields.io/github/license/fAbsuite/fAbsurvey_code)](LICENSE.md)
 
 MATLAB implementations and numerical experiments accompanying the 
 survey "Computing the action of matrix functions". The methods include 
@@ -7,8 +10,8 @@ Krylov approximations, convergence bounds, and error estimators.
 
 ## Requirements
 
-Base MATLAB, tested with R2026a. No additional toolboxes or input data are
-required.
+This code only requires a standard MATLAB installation and does not use any
+toolboxes or external input data. It was tested with MATLAB R2020b and R2026a.
 
 The [Rational Krylov Toolbox (RKToolbox)](https://guettel.com/rktoolbox/)
 provides more general implementations of rational Krylov methods and RKFIT.
