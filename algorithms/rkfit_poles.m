@@ -1,4 +1,4 @@
-    function [poles, misfits, bestMisfit] = rkfit_poles(F, A, b, initialPoles, options)
+function [poles, misfits, bestMisfit] = rkfit_poles(F, A, b, initialPoles, options)
 %RKFIT_POLES Optimize rational Krylov poles with RKFIT (diagonal type, k=0).
 %   poles = rkfit_poles(F,A,b,initialPoles) runs the RKFIT iteration of
 %   Berljafa--Guettel (Algorithm 2.1) for the problem

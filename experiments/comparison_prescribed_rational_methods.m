@@ -45,6 +45,7 @@ for problem = 1:numel(matrices)
         % Gauss-Jacobi quadrature of the transformed Stieltjes integral.
         y = rational_action('gauss-jacobi', A, b, numberOfSolves, tau);
         gaussJacobiErrors(numberOfSolves) = norm(reference - y);
+        
         % Zolotarev approximation with balanced relative scalar error.
         y = rational_action('zolotarev', A, b, numberOfSolves, interval);
         zolotarevErrors(numberOfSolves) = norm(reference - y);
