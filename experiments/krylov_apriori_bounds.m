@@ -28,27 +28,30 @@ headings = cell(2, numberOfProblems);
 for problem = 1:numberOfProblems
     A = matrices{problem};
     b = startingVectors{problem};
+    % Reference actions from a dense double-precision eigendecomposition.
     [referenceVectors, referenceValues] = reference_spectrum(A);
     referenceCoefficients = referenceVectors' * b;
     interval = [min(referenceValues), max(referenceValues)];
 
     %% Exponential action and its a priori bound.
+    % Lanczos projection, compared with the exponential bound.
     [~, history] = lanczos_action(fExp, A, b, maxExponentialDimensions(problem));
     reference = referenceVectors * (fExp(referenceValues) .* referenceCoefficients);
     dimension = (1:size(history, 2)).';
-    trueError = vecnorm(reference - history).';
+    forwardError = vecnorm(reference - history).';
     bound = lanczos_bounds('exponential', interval, dimension, norm(b), time);
-    exponentialTable = table(dimension, trueError, bound, ...
-        'VariableNames', {'iter', 'true', 'bound'});
+    exponentialTable = table(dimension, forwardError, bound, ...
+        'VariableNames', {'iter', 'error', 'bound'});
 
     %% Inverse-square-root action and its a priori bound.
+    % Lanczos projection, compared with the geometric Stieltjes bound.
     [~, history] = lanczos_action(fInv, A, b, maxInverseSqrtDimensions(problem));
     reference = referenceVectors * (fInv(referenceValues) .* referenceCoefficients);
     dimension = (1:size(history, 2)).';
-    trueError = vecnorm(reference - history).';
+    forwardError = vecnorm(reference - history).';
     bound = lanczos_bounds('invsqrt', interval, dimension, norm(b));
-    inverseSqrtTable = table(dimension, trueError, bound, ...
-        'VariableNames', {'iter', 'true', 'bound'});
+    inverseSqrtTable = table(dimension, forwardError, bound, ...
+        'VariableNames', {'iter', 'error', 'bound'});
 
     panels{1, problem} = exponentialTable;
     panels{2, problem} = inverseSqrtTable;
@@ -66,7 +69,7 @@ for row = 1:2
     for problem = 1:numberOfProblems
         results = panels{row, problem};
         paper_plot(layout, results.iter, results{:, 2:3}, ...
-            {'True error', 'A priori bound'}, headings{row, problem}, ...
+            {'Forward error', 'A priori bound'}, headings{row, problem}, ...
             'Krylov dimension m', yLimits{row});
     end
 end

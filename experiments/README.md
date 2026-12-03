@@ -61,8 +61,10 @@ changes to the coefficients, quadrature rules, or bounds. Exponential time
 parameters can be changed directly in the setup.
 
 `private/reference_spectrum.m` computes a dense Hermitian
-eigendecomposition for reference actions and spectral endpoints. This
-reference calculation limits the examples to moderate matrix sizes.
+eigendecomposition of `(A + A')/2` in double precision for reference actions
+and spectral endpoints. Given eigenvectors `Q` and eigenvalues `lambda`,
+the reference action is `y_ref = Q*(f(lambda).*(Q'*b))`, also evaluated in
+double precision.
 Approximation routines receive the matrix, vector, and any required
 spectral bounds independently of the reference decomposition.
 
@@ -73,8 +75,9 @@ Tab-separated `.dat` files contain the plotted values, including samples
 outside the visible axis limits. Output names follow the driver names,
 with a suffix identifying each problem or function.
 
-Errors are absolute Euclidean norms. The first table column records the
-abscissa:
+Forward errors are measured against the computed reference action as
+`norm(y_ref - y_m, 2)`. Tables for bounds and estimators label this column
+`error`. The first table column records the abscissa:
 
 | Experiment family | First column | Interpretation |
 |---|---|---|

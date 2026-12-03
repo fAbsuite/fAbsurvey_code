@@ -10,6 +10,20 @@ function [y, history] = exponential_action(method, A, b, varargin)
 %   [y,history] returns degrees 0:m as columns. Column j+1 costs j
 %   products for Chebyshev/Leja and s*j for Taylor. Requesting only y
 %   avoids evaluating the lower Taylor degrees.
+%
+%   References:
+%   A. H. Al-Mohy and N. J. Higham, Computing the action of the matrix
+%      exponential, with an application to exponential integrators,
+%      SIAM J. Sci. Comput., 33 (2011), pp. 488-511.
+%   V. Druskin and L. Knizhnerman, Two polynomial methods of calculating
+%      functions of symmetric matrices, USSR Comput. Math. Math. Phys.,
+%      29 (1989), pp. 112-121.
+%   M. Caliari, P. Kandolf, A. Ostermann, and S. Rainer, The Leja method
+%      revisited: Backward error analysis for the matrix exponential,
+%      SIAM J. Sci. Comput., 38 (2016), pp. A1639-A1661.
+%   K. Bergermann, M. Fasi, S. Gaudreault, X. Liu, K. Lund, S. Pozza, and
+%      M. Schweitzer, Computing the action of matrix functions, preprint,
+%      Section 4.1.6.
 
 switch method
     case 'taylor'

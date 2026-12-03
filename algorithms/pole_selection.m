@@ -36,6 +36,18 @@ function poles = pole_selection(method, interval, varargin)
 %                     set it to [] to allow poles on the spectrum)
 %     maxIterations, tolerance, infinityCutoff, verbose: see rkfit_poles.
 %   The RKFIT iteration itself is in rkfit_poles.m.
+%
+%   References:
+%   S. Massei and L. Robol, Rational Krylov for Stieltjes matrix functions:
+%      Convergence and pole selection, BIT, 61 (2021), pp. 237-273.
+%   V. Druskin, C. Lieberman, and M. Zaslavsky, On adaptive choice of
+%      shifts in rational Krylov subspace reduction of evolutionary
+%      problems, SIAM J. Sci. Comput., 32 (2010), pp. 2485-2496.
+%   M. Berljafa and S. Guettel, The RKFIT algorithm for nonlinear rational
+%      approximation, SIAM J. Sci. Comput., 39 (2017), pp. A2049-A2071.
+%   K. Bergermann, M. Fasi, S. Gaudreault, X. Liu, K. Lund, S. Pozza, and
+%      M. Schweitzer, Computing the action of matrix functions, preprint,
+%      Section 6.3.3.
 
 switch method
     case 'eds-laplace'

@@ -11,6 +11,23 @@ function estimates = exponential_estimators(method, varargin)
 %
 %   Only the selected estimator is computed.
 %   Numerical maximization/quadrature do not provide interval certification.
+%
+%   References:
+%   Y. Saad, Analysis of some Krylov subspace approximations to the matrix
+%      exponential operator, SIAM J. Numer. Anal., 29 (1992), pp. 209-228.
+%   T. Jawecki, W. Auzinger, and O. Koch, Computable upper error bounds for
+%      Krylov approximations to matrix exponentials and associated
+%      phi-functions, BIT, 60 (2020), pp. 157-197.
+%   M. A. Botchev, V. Grimm, and M. Hochbruck, Residual, restarting, and
+%      Richardson iteration for the matrix exponential, SIAM J. Sci.
+%      Comput., 35 (2013), pp. A1376-A1397.
+%   T. Chen, A. Greenbaum, C. Musco, and C. Musco, Error bounds for
+%      Lanczos-based matrix function approximation, SIAM J. Matrix Anal.
+%      Appl., 43 (2022), pp. 787-811.
+%   A. Frommer, K. Kahl, Th. Lippert, and H. Rittich, 2-norm error bounds
+%      and estimates for Lanczos approximations to linear systems and
+%      rational matrix functions, SIAM J. Matrix Anal. Appl., 34 (2013),
+%      pp. 1046-1065.
 
 switch method
     case 'saad'

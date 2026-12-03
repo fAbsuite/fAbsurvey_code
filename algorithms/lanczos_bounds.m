@@ -4,6 +4,14 @@ function bound = lanczos_bounds(method, interval, dimensions, bNorm, time)
 %   two exponential regimes. NaN marks dimensions outside the theorem.
 %   bound = lanczos_bounds('invsqrt',[a,z],m,norm(b)) evaluates the
 %   Stieltjes bound for A^(-1/2)*b. m may be a scalar or vector.
+%
+%   References:
+%   M. Hochbruck and C. Lubich, On Krylov subspace approximations to the
+%      matrix exponential operator, SIAM J. Numer. Anal., 34 (1997),
+%      pp. 1911-1925.
+%   K. Bergermann, M. Fasi, S. Gaudreault, X. Liu, K. Lund, S. Pozza, and
+%      M. Schweitzer, Computing the action of matrix functions, preprint,
+%      Section 5.1.1.
 
 switch method
     case 'exponential'

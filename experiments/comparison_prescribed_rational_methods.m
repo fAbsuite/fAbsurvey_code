@@ -29,6 +29,7 @@ layout = tiledlayout(fig, 1, numel(matrices), ...
 for problem = 1:numel(matrices)
     A = matrices{problem};
     b = startingVectors{problem};
+    % Reference action from a dense double-precision eigendecomposition.
     [referenceVectors, referenceValues] = reference_spectrum(A);
     reference = referenceVectors * (f(referenceValues) .* (referenceVectors' * b));
     interval = [min(referenceValues), max(referenceValues)];
@@ -41,11 +42,15 @@ for problem = 1:numel(matrices)
     zolotarevErrors = zeros(size(solveCounts));
 
     for numberOfSolves = solveCounts.'
+        % Gauss-Jacobi quadrature of the transformed Stieltjes integral.
         y = rational_action('gauss-jacobi', A, b, numberOfSolves, tau);
         gaussJacobiErrors(numberOfSolves) = norm(reference - y);
+        
+        % Zolotarev approximation with balanced relative scalar error.
         y = rational_action('zolotarev', A, b, numberOfSolves, interval);
         zolotarevErrors(numberOfSolves) = norm(reference - y);
 
+        % Sinc quadrature of the logarithmically transformed Stieltjes integral.
         % Symmetric sinc truncation has 2*q+1 nodes, q>=1.
         if numberOfSolves >= 3 && mod(numberOfSolves, 2) == 1
             q = (numberOfSolves - 1) / 2;
