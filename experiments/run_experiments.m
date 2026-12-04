@@ -42,6 +42,8 @@ functions = {
     @(x) exp(-times(2) * x)
 };
 names = {'t01', 't2'};
+A = matrices{2};
+b = vectors{1};
 
 dataEstimators = krylov_error_estimators(times, functions, fInv, names, A, b);
 %% Section 6: rational Krylov comparison.
