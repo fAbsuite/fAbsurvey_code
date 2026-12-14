@@ -55,6 +55,7 @@ arguments specify the matrix, vector, and method parameters.
 | `rational_action('gauss-jacobi',A,b,N,tau)` | `A^(-1/2)*b` using `N` quadrature nodes and substitution scale `tau`. |
 | `rational_action('sinc',A,b,q)` | `A^(-1/2)*b` using `2*q+1` nodes, `q>=1`. |
 | `rational_action('zolotarev',A,b,N,[a,z])` | Type-`(N-1,N)` inverse-square-root approximation. |
+| `rational_action('bura',A,b,N,a)` | BURA inverse-square-root approximation using `N` shifted solves and a positive lower spectral bound `a`. |
 | `rational_action('partial-fractions',A,b,shifts,weights)` | Sum of weighted shifted inverses; poles are `-shifts`. |
 
 For example:
@@ -75,6 +76,14 @@ The inverse-square-root constructors require positive definiteness;
 Zolotarev also uses both positive endpoints. Taylor and the partial-fraction
 evaluator support non-Hermitian matrices too, provided the shifted systems
 are invertible.
+
+BURA constructs the type-`(N,N)` best uniform rational approximation `r`
+to `sqrt(t)` on `[0,1]`, then evaluates `r(a*A^(-1))*b/sqrt(a)` through
+partial fractions. It uses only the lower spectral bound, with
+`0 < a <= lambda_min(A)`. A square-root specialization of
+[Hofreither's BRASIL algorithm](https://doi.org/10.1007/s11075-020-01042-0)
+equilibrates the scalar error peaks to relative tolerance `1e-6`.
+The evaluation requires `N` shifted solves and a constant multiple of `b`.
 
 ## Bounds and estimators
 
