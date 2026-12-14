@@ -20,7 +20,7 @@ individually.
 | Command | Experiment |
 |---|---|
 | `comparison_prescribed_polynomial_methods` | Taylor, Chebyshev, and Leja approximations to exp(-0.3A)b on equispaced and clustered spectra; an additional Leja curve uses the two cluster intervals. |
-| `comparison_prescribed_rational_methods` | Gauss-Jacobi, sinc, and Zolotarev approximations to A^(-1/2)b on [0.1,10] and [0.01,100]. |
+| `comparison_prescribed_rational_methods` | Gauss-Jacobi, sinc, Zolotarev, and BURA approximations to A^(-1/2)b on [0.1,10] and [0.01,100]. |
 | `krylov_apriori_bounds` | Lanczos errors and a priori bounds for the exponential and inverse square root on both spectral intervals. |
 | `krylov_error_estimators` | Lanczos error estimators for exp(-tA)b with t=0.1 and t=2, and for A^(-1/2)b. |
 | `comparison_rational_krylov_methods` | Polynomial, shift-and-invert, extended, EDS, and residual-adaptive rational Krylov approximations to exp(-2A)b and A^(-1/2)b on the same matrix. |
@@ -85,7 +85,8 @@ Forward errors are measured against the computed reference action as
 | Prescribed rational methods | `solves` | Number of shifted linear solves. |
 | Krylov methods, bounds, and estimators | `iter` | Krylov subspace dimension. |
 
-These counts measure approximation work rather than elapsed time. Krylov
-methods have different solve costs; adaptive pole selection also requires
-Ritz-value computation and scalar maximization. `NaN` denotes an unavailable
-sample, such as an odd product count for two-stage Taylor approximation.
+These counts measure approximation work. Shifted solve counts exclude the
+cost of constructing rational coefficients. Krylov methods have different
+solve costs, and adaptive pole selection also requires Ritz value
+computation and scalar maximization. `NaN` denotes an unavailable sample,
+such as an odd product count for two-stage Taylor approximation.
