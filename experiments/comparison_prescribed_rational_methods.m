@@ -24,6 +24,7 @@ for problem = 1:numel(matrices)
     gaussJacobiErrors = zeros(size(solveCounts));
     sincErrors = nan(size(solveCounts));
     zolotarevErrors = zeros(size(solveCounts));
+    buraErrors = zeros(size(solveCounts));
 
     for numberOfSolves = solveCounts.'
         % Gauss-Jacobi quadrature of the transformed Stieltjes integral.
@@ -33,6 +34,10 @@ for problem = 1:numel(matrices)
         % Zolotarev approximation with balanced relative scalar error.
         y = rational_action('zolotarev', A, b, numberOfSolves, interval);
         zolotarevErrors(numberOfSolves) = norm(reference - y);
+
+        % BURA of sqrt(t) on [0,1], scaled by the lower spectral bound.
+        y = rational_action('bura', A, b, numberOfSolves, interval(1));
+        buraErrors(numberOfSolves) = norm(reference - y);
 
         % Sinc quadrature of the logarithmically transformed Stieltjes integral.
         % Symmetric sinc truncation has 2*q+1 nodes, q>=1.
@@ -44,11 +49,13 @@ for problem = 1:numel(matrices)
     end
 
     results = table(solveCounts, gaussJacobiErrors, sincErrors, zolotarevErrors, ...
-        'VariableNames', {'solves', 'gauss_jacobi', 'sinc', 'zolotarev'});
+        buraErrors, 'VariableNames', {'solves', 'gauss_jacobi', 'sinc', ...
+        'zolotarev', 'bura'});
     data.(sprintf('problem%d', problem)) = results;
     heading = sprintf('Spectrum in [%g, %g]', interval(1), interval(2));
     paper_plot(layout, solveCounts, results{:, 2:end}, ...
-        {'Gauss-Jacobi', 'Sinc', 'Zolotarev'}, heading, 'Shifted solves', [1e-17, 3]);
+        {'Gauss-Jacobi', 'Sinc', 'Zolotarev', 'BURA'}, ...
+        heading, 'Shifted solves', [1e-17, 3]);
 end
 save_figure(fig, mfilename, data);
 end

@@ -4,7 +4,10 @@ function y = rational_action(method, A, b, varargin)
 %   with N nodes and substitution scale tau.
 %   y = rational_action('sinc',A,b,q) uses 2*q+1 nodes, q>=1.
 %   y = rational_action('zolotarev',A,b,N,[a,z]) uses N poles and positive
-%   spectral endpoints. These three methods assume positive definite A.
+%   spectral endpoints.
+%   y = rational_action('bura',A,b,N,a) uses the type-(N,N) best uniform
+%   approximation to sqrt(t) on [0,1], with 0<a<=lambda_min(A).
+%   These methods assume Hermitian positive definite A.
 %
 %   y = rational_action('partial-fractions',A,b,shifts,weights) evaluates
 %   sum_j weights(j)*(A+shifts(j)*I)^(-1)*b for any invertible shifted
@@ -22,6 +25,11 @@ function y = rational_action(method, A, b, varargin)
 %      Zolotarev optimal rational approximation for the overlap Dirac
 %      operator, Phys. Rev. D, 66 (2002), 114502. See also
 %      arXiv:hep-lat/0206007.
+%   S. Harizanov, R. D. Lazarov, S. Margenov, and P. Marinov, The Best
+%      Uniform Rational Approximation: Applications to Solving Equations
+%      Involving Fractional powers of Elliptic Operators, arXiv:1910.13865.
+%   C. Hofreither, An algorithm for best rational approximation based on
+%      barycentric rational interpolation, doi:10.1007/s11075-020-01042-0.
 %   K. Bergermann, M. Fasi, S. Gaudreault, X. Liu, K. Lund, S. Pozza, and
 %      M. Schweitzer, Computing the action of matrix functions, preprint,
 %      Section 4.2.3.
@@ -33,6 +41,8 @@ switch method
         y = sinc_invsqrt(A, b, varargin{:});
     case 'zolotarev'
         y = zolotarev_invsqrt(A, b, varargin{:});
+    case 'bura'
+        y = bura_invsqrt(A, b, varargin{:});
     case 'partial-fractions'
         y = partial_fraction_action(A, b, varargin{:});
     otherwise
@@ -144,6 +154,108 @@ for pole = 1:numberOfPoles
 
     weights(pole) = sqrt(a) * normalization * prod(leftFactors) * prod(rightFactors);
 end
+end
+
+function y = bura_invsqrt(A, b, numberOfPoles, spectralMinimum)
+%BURA_INVSQRT Approximate A^(-1/2)*b by r(a*A^(-1))*b/sqrt(a).
+%   r is the type-(N,N) minimax approximation to sqrt(t) on [0,1].
+%   BRASIL determines its interpolation nodes by equilibrating error peaks.
+%   Partial fractions then give N shifted solves and a constant multiple
+%   of b; neither A^(-1) nor a dense matrix function is formed.
+
+assert(numberOfPoles >= 1 && numberOfPoles == floor(numberOfPoles), ...
+    'The BURA degree must be a positive integer.');
+assert(isfinite(spectralMinimum) && spectralMinimum > 0, ...
+    'Supply a positive lower spectral bound.');
+squareRoots = sqrt(bura_sqrt_nodes(numberOfPoles)).';
+
+% For interpolation nodes t_i=s_i^2, write
+% r(s^2)=s*(1-B(s))/(1+B(s)), B(s)=prod_i((s-s_i)/(s+s_i)).
+% The poles -u_j^2 satisfy sum_i atan(u_j/s_i)=j*pi.
+poleMagnitudes = zeros(numberOfPoles, 1);
+options = optimset('TolX', realmin, 'Display', 'off');
+for pole = 1:numberOfPoles
+    angle = pole*pi/numel(squareRoots);
+    bracket = [min(squareRoots), max(squareRoots)] * tan(angle);
+    radius = fzero(@(u) sum(atan(u./squareRoots)) - pole*pi, bracket, options);
+    poleMagnitudes(pole) = radius^2;
+end
+
+% Substitution t=a/x gives a positive constant and positive residues.
+shifts = spectralMinimum ./ poleMagnitudes;
+weights = 2*sqrt(spectralMinimum) ./ (poleMagnitudes .* ...
+    sum(squareRoots ./ (poleMagnitudes + squareRoots.^2), 2));
+constant = 1 / (sqrt(spectralMinimum) * sum(1./squareRoots));
+y = constant*b + partial_fraction_action(A, b, shifts, weights);
+end
+
+function nodes = bura_sqrt_nodes(degree)
+% BRASIL specialized to sqrt(t) on [0,1]; see Hofreither, Section 3.
+% Tapered exponential initial nodes resolve the endpoint singularity.
+
+count = 2*degree + 1;
+nodes = exp(-2*pi*(sqrt(count) - sqrt((1:count).' - 0.5)));
+for iteration = 1:2100
+    [locations, peaks] = bura_error_peaks(nodes);
+    deviation = max(peaks)/min(peaks) - 1;
+    if deviation < 1e-6
+        break
+    end
+
+    if iteration <= 100
+        % Initialize by moving a node to the largest-error region.
+        [~, smallest] = min(peaks);
+        [~, largest] = max(peaks);
+        next = locations(largest);
+        if next == 0
+            next = nodes(1)/4;
+        elseif next == 1
+            next = (nodes(end) + 3)/4;
+        end
+        candidates = [max(1, smallest-1), min(count, smallest)];
+        [~, farther] = max(abs(nodes(candidates) - next));
+        nodes(candidates(farther)) = next;
+        nodes = sort(nodes);
+    else
+        % Shrink intervals with large errors and enlarge those with small errors.
+        average = mean(peaks);
+        spread = max(abs(peaks - average));
+        stepSize = min(0.05, 0.05*spread/average);
+        lengths = diff([0; nodes; 1]) .* (1-stepSize).^((peaks-average)/spread);
+        partition = cumsum(lengths)/sum(lengths);
+        nodes = partition(1:end-1);
+    end
+end
+assert(deviation < 1e-6, 'BURA error peaks did not reach equioscillation.');
+end
+
+function [locations, peaks] = bura_error_peaks(nodes)
+% Golden-section searches locate one error peak per interior interval.
+% The two outer intervals attain their maxima at the endpoints 0 and 1.
+
+squareRoots = sqrt(nodes).';
+left = nodes(1:end-1);
+right = nodes(2:end);
+fraction = (sqrt(5)-1)/2;
+for search = 1:40
+    x1 = right - fraction*(right-left);
+    x2 = left + fraction*(right-left);
+    value1 = abs(bura_sqrt_error(x1, squareRoots));
+    value2 = abs(bura_sqrt_error(x2, squareRoots));
+    moveRight = value1 < value2;
+    left(moveRight) = x1(moveRight);
+    right(~moveRight) = x2(~moveRight);
+end
+locations = [0; (left+right)/2; 1];
+peaks = abs(bura_sqrt_error(locations, squareRoots));
+end
+
+function error = bura_sqrt_error(t, squareRoots)
+% Evaluate sqrt(t)-r(t) without subtracting nearly equal approximations.
+s = sqrt(t(:));
+product = prod((s-squareRoots)./(s+squareRoots), 2);
+error = 2*s.*product./(1+product);
+error(s == 0) = -1/sum(1./squareRoots);
 end
 
 function y = partial_fraction_action(A, b, shifts, weights)
