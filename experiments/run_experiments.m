@@ -65,7 +65,7 @@ functions = {
     fInv
 };
 names = {'exponential', 'invsqrt'};
-headings = {sprintf('exp(-%gA)b', t), 'Inverse square root'};
+headings = {sprintf('exp(-%gA)b', t), 'A^{-1/2}b'};
 A = matrices{2};
 b = unitOnes(A);
 

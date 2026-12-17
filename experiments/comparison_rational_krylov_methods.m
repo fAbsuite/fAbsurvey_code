@@ -5,7 +5,7 @@ function data = comparison_rational_krylov_methods(time, scalarFunctions, ...
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
 %% Numerical settings.
-maxDimension = 60;
+maxDimension = 80;
 
 %% Reference actions and spectral endpoints.
 % Reference actions from a dense double-precision eigendecomposition.
@@ -124,7 +124,7 @@ for functionIndex = 1:length(scalarFunctions)
         'rational_eds', 'adaptive', 'rkfit_fixed', 'rkfit_per_m'});
 
     paper_plot(layout, dimension, errors, labels, headings{functionIndex}, ...
-        'Subspace dimension m', [1e-15, 1]);
+        'Subspace dimension m', [1e-16, 1]);
 end
 
 save_figure(fig, mfilename, data);

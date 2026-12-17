@@ -4,7 +4,7 @@ function data = comparison_a_priori_rational_methods(f, matrices, startingVector
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
 %% Numerical settings.
-maxSolves = [61, 101];
+maxSolves = [100, 100];
 
 fig = figure('Color', 'w', 'Units', 'inches', 'Position', [1, 1, 6.6, 3.2]);
 layout = tiledlayout(fig, 1, numel(matrices), ...
