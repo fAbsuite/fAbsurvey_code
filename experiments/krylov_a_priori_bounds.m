@@ -1,11 +1,11 @@
-function data = krylov_apriori_bounds(time, fExp, fInv, matrices, startingVectors)
+function data = krylov_a_priori_bounds(time, fExp, fInv, matrices, startingVectors)
 %KRYLOV_APRIORI_BOUNDS Compare Krylov errors with a priori bounds.
 
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
 %% Numerical settings.
-maxExponentialDimensions = [18, 43];
-maxInverseSqrtDimensions = [165, 250];
+maxExponentialDimensions = [18, 20];
+maxInverseSqrtDimensions = [165, 30];
 numberOfProblems = numel(matrices);
 panels = cell(2, numberOfProblems);
 headings = cell(2, numberOfProblems);
@@ -49,13 +49,15 @@ end
 fig = figure('Color', 'w', 'Units', 'inches', 'Position', [1, 1, 6.6, 5.8]);
 layout = tiledlayout(fig, 2, numberOfProblems, ...
     'TileSpacing', 'compact', 'Padding', 'loose');
+xLimits = {[0, 20], [0, 20]; [0, 170], [0, 30]};
 yLimits = {[1e-17, 100], [1e-15, 100]};
 for row = 1:2
     for problem = 1:numberOfProblems
         results = panels{row, problem};
-        paper_plot(layout, results.iter, results{:, 2:3}, ...
+        ax = paper_plot(layout, results.iter, results{:, 2:3}, ...
             {'Forward error', 'A priori bound'}, headings{row, problem}, ...
             'Krylov dimension m', yLimits{row});
+        xlim(ax, xLimits{row, problem});
     end
 end
 save_figure(fig, mfilename, data);

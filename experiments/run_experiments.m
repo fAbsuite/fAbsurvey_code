@@ -9,8 +9,8 @@ fInv = @(x) 1 ./ sqrt(x);
 t = 0.3;
 fExp = @(x) exp(-t * x);
 
-%% Section 4: prescribed polynomial methods.
-% comparison_prescribed_polynomial_methods.pdf.
+%% Section 4: a priori polynomial methods.
+% comparison_a_priori_polynomial_methods.pdf.
 A1 = spdiags(linspace(0.01, 100, n).', 0, n, n);
 clustered = [linspace(0.01, 0.1, n/2), linspace(90, 100, n/2)].';
 A2 = spdiags(clustered, 0, n, n);
@@ -19,17 +19,17 @@ vectors = {unitOnes(A1), unitOnes(A2)};
 clusters = {[], [0.01, 0.1; 90, 100]};
 headings = {'Equispaced spectrum', 'Two spectral clusters'};
 
-dataPolynomial = comparison_prescribed_polynomial_methods( ...
+dataPolynomial = comparison_a_priori_polynomial_methods( ...
     t, fExp, matrices, vectors, clusters, headings);
 
-%% Section 4: prescribed rational methods.
-% comparison_prescribed_rational_methods.pdf.
+%% Section 4: a priori rational methods.
+% comparison_a_priori_rational_methods.pdf.
 A1 = spdiags(linspace(0.1, 10, n).', 0, n, n);
 A2 = matrices{1};
 matrices = {A1, A2};
 vectors = {unitOnes(A1), unitOnes(A2)};
 
-dataRational = comparison_prescribed_rational_methods(fInv, matrices, vectors);
+dataRational = comparison_a_priori_rational_methods(fInv, matrices, vectors);
 
 %% Section 5: a priori bounds: krylov_apriori_bounds.
 l1 = 0.1; ln = 10;
