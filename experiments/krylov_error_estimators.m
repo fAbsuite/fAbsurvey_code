@@ -20,6 +20,7 @@ fig = figure('Color', 'w', 'Units', 'inches', 'Position', [1, 1, 6.6, 6]);
 layout = tiledlayout(fig, 2, 1, 'TileSpacing', 'compact', 'Padding', 'loose');
 labels = {'Forward error', 'Difference, d = 2', 'Saad', 'Jawecki', ...
     'Contour, exact system error', 'Contour, system bound', 'ODE residual bound'};
+exponentialXLimits = {[0, 27], [0, 90]};
 
 for problem = 1:numel(timeSteps)
     time = timeSteps(problem);
@@ -54,6 +55,7 @@ for problem = 1:numel(timeSteps)
     exponentialData.(timeNames{problem}) = results;
     ax = paper_plot(layout, dimension, results{:, 2:end}, labels, ...
         sprintf('exp(-%gA)b', time), 'Krylov dimension m', [1e-17, 100]);
+    xlim(ax, exponentialXLimits{problem});
     if problem == 1
         legend(ax, 'off');
     else
@@ -87,6 +89,7 @@ labels = {'Forward error', 'Difference, d = 2', 'Contour, exact system error', .
     'Contour, system bound', 'Gauss lower', 'Radau upper'};
 ax = paper_plot(layout, dimension, inverseSqrtData.invsqrt{:, 2:end}, labels, ...
     'Inverse square root', 'Krylov dimension m', [1e-14, 100]);
+xlim(ax, [0, 250]);
 key = legend(ax);
 key.NumColumns = 3;
 save_figure(fig, [mfilename, '_invsqrt'], inverseSqrtData);

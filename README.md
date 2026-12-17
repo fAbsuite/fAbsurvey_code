@@ -5,7 +5,7 @@
 
 MATLAB implementations and numerical experiments accompanying the 
 survey "Computing the action of matrix functions". The methods include 
-prescribed polynomial and rational approximations, Lanczos and rational 
+a priori polynomial and rational approximations, Lanczos and rational 
 Krylov approximations, convergence bounds, and error estimators.
 
 ## Requirements

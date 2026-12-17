@@ -1,6 +1,6 @@
-function data = comparison_prescribed_polynomial_methods(time, f, matrices, ...
+function data = comparison_a_priori_polynomial_methods(time, f, matrices, ...
     startingVectors, clusterIntervals, headings)
-%COMPARISON_PRESCRIBED_POLYNOMIAL_METHODS Compare prescribed polynomial methods.
+%COMPARISON_A_PRIORI_POLYNOMIAL_METHODS Compare a priori polynomial methods.
 
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 

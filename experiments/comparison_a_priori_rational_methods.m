@@ -1,10 +1,10 @@
-function data = comparison_prescribed_rational_methods(f, matrices, startingVectors)
-%COMPARISON_PRESCRIBED_RATIONAL_METHODS Compare prescribed rational methods.
+function data = comparison_a_priori_rational_methods(f, matrices, startingVectors)
+%COMPARISON_A_PRIORI_RATIONAL_METHODS Compare a priori rational methods.
 
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
 %% Numerical settings.
-maxSolves = [61, 121];
+maxSolves = [61, 101];
 
 fig = figure('Color', 'w', 'Units', 'inches', 'Position', [1, 1, 6.6, 3.2]);
 layout = tiledlayout(fig, 1, numel(matrices), ...

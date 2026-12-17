@@ -42,7 +42,7 @@ Each finite pole uses `(A-xi*I)\v`, while infinity uses `A*v`; `m-1` poles
 give at most dimension `m`. Finite poles must avoid the spectrum. Use
 `help lanczos` for the extra next vector and terminal coupling coefficient.
 
-## Prescribed approximations
+## A priori approximations
 
 The first argument selects the approximation method. The remaining
 arguments specify the matrix, vector, and method parameters.
