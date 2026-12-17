@@ -4,8 +4,8 @@ function data = krylov_a_priori_bounds(time, fExp, fInv, matrices, startingVecto
 addpath(fullfile(fileparts(mfilename('fullpath')), '..', 'algorithms'));
 
 %% Numerical settings.
-maxExponentialDimensions = [18, 20];
-maxInverseSqrtDimensions = [165, 30];
+maxExponentialDimensions = [20, 20];
+maxInverseSqrtDimensions = [180, 30];
 numberOfProblems = numel(matrices);
 panels = cell(2, numberOfProblems);
 headings = cell(2, numberOfProblems);
@@ -43,14 +43,14 @@ for problem = 1:numberOfProblems
     data.(sprintf('exponential%d', problem)) = exponentialTable;
     data.(sprintf('invsqrt%d', problem)) = inverseSqrtTable;
     headings{1, problem} = sprintf('exp(-%gA)b, [%g, %g]', time, interval);
-    headings{2, problem} = sprintf('Inverse square root, [%g, %g]', interval);
+    headings{2, problem} = sprintf('A^{-1/2}b, [%g, %g]', interval);
 end
 
 fig = figure('Color', 'w', 'Units', 'inches', 'Position', [1, 1, 6.6, 5.8]);
 layout = tiledlayout(fig, 2, numberOfProblems, ...
     'TileSpacing', 'compact', 'Padding', 'loose');
-xLimits = {[0, 20], [0, 20]; [0, 170], [0, 30]};
-yLimits = {[1e-17, 100], [1e-15, 100]};
+xLimits = {[0, 20], [0, 20]; [0, 180], [0, 30]};
+yLimits = {[1e-17, 100], [1e-16, 100]};
 for row = 1:2
     for problem = 1:numberOfProblems
         results = panels{row, problem};
