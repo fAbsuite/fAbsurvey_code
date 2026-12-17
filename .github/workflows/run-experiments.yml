@@ -22,7 +22,5 @@ jobs:
 
       - name: Run experiments
         uses: matlab-actions/run-command@v3
-        env:
-          MLM_LICENSE_TOKEN: ${{ secrets.MATLAB_BATCH_TOKEN }}
         with:
           command: cd('experiments'); run_experiments

@@ -1,7 +1,7 @@
 # Numerical methods and experiments for f(A)b
-[![Version](https://img.shields.io/github/v/tag/fAbsuite/fAbsurvey_code?label=version)](https://github.com/north-numerical-computing/cpfloat/tags)
+[![Version](https://img.shields.io/github/v/tag/fAbsuite/fAbsurvey_code?label=version)](https://github.com/fAbsuite/fAbsurvey_code/tags)
 [![MATLAB](https://github.com/fAbsuite/fAbsurvey_code/actions/workflows/run-experiments.yml/badge.svg?branch=main)](https://github.com/fAbsuite/fAbsurvey_code/actions/workflows/run-experiments.yml)
-[![GitHub](https://img.shields.io/github/license/fAbsuite/fAbsurvey_code)](LICENSE.md)
+[![License](https://img.shields.io/github/license/fabsuite/fabsurvey_code?label=license)](LICENSE.md)
 
 MATLAB implementations and numerical experiments accompanying the 
 survey "Computing the action of matrix functions". The methods include 
