@@ -31,7 +31,7 @@ vectors = {unitOnes(A1), unitOnes(A2)};
 
 dataRational = comparison_a_priori_rational_methods(fInv, matrices, vectors);
 
-%% Section 5: a priori bounds: krylov_apriori_bounds.
+%% Section 5: a priori bounds: krylov_a_priori_bounds.
 l1 = 0.1; ln = 10;
 A1 = spdiags(linspace(l1, ln, n).', 0, n, n);
 % Strakos matrix
@@ -43,7 +43,7 @@ end
 l(n) = ln;
 SM = spdiags(l.',0,n,n);
 
-dataBounds = krylov_apriori_bounds(t, fExp, fInv, {A1, SM}, vectors);
+dataBounds = krylov_a_priori_bounds(t, fExp, fInv, {A1, SM}, vectors);
 
 %% Section 5: error estimators.
 % krylov_error_estimators_exponential.pdf and krylov_error_estimators_invsqrt.pdf.
