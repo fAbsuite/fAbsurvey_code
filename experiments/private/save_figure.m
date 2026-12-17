@@ -20,7 +20,11 @@ tableNames = fieldnames(data);
 
 for tableIndex = 1:length(tableNames)
     tableName = tableNames{tableIndex};
-    filename = [name, '_', tableName, '.dat'];
+    if endsWith(name, ['_', tableName])
+        filename = [name, '.dat'];
+    else
+        filename = [name, '_', tableName, '.dat'];
+    end
 
     writetable(data.(tableName), fullfile(outputDirectory, filename), ...
         'Delimiter', '\t');
