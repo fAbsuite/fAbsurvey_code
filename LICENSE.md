@@ -1,6 +1,12 @@
-MIT License
+# MIT License
 
+Copyright (c) 2026 Kai Bergermann
+Copyright (c) 2026 Massimiliano Fasi
+Copyright (c) 2026 Stéphane Gaudreault
+Copyright (c) 2026 Xiaobo Liu
 Copyright (c) 2026 Kathryn Lund
+Copyright (c) 2026 Stefano Pozza
+Copyright (c) 2026 Marcel Schweitzer
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
